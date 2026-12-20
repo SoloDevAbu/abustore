@@ -21,13 +21,14 @@ For browser checks, run `npx playwright install chromium` once, then `npm run te
 | --- | --- |
 | Brand, shared navigation, purchase availability | `src/config/site.ts` |
 | App names, slugs, platforms, capabilities, release status | `src/content/catalog.ts` |
+| Illustrative workflows shown in app heroes | `src/content/presentation.ts` |
 | Guides and related app slugs | `src/content/articles.ts` |
 | Shared navigation, footer, cards, and icons | `src/components/` |
 | Page layout | `src/pages/Pages.tsx` |
 | Routes, titles, HTML rendering, and structured data | `src/render.tsx` |
 | Design tokens and responsive styles | `src/styles/site.css` |
 
-Adding a product or article adds its static route, cards, and production sitemap entry automatically. Changing a published slug requires a 301 redirect and a link review; do not silently rename URLs after launch. Keep pre-release and planned capabilities separate. Add genuine screenshots after review rather than illustrating planned product features as if they already exist.
+Adding a product or article adds its static route, cards, and production sitemap entry automatically. Changing a published slug requires a 301 redirect and a link review; do not silently rename URLs after launch. Keep pre-release and planned capabilities separate. The colored workflow panels are clearly labeled illustrations, not screenshots. Add reviewed product screenshots only when they represent the actual build.
 
 ## Build and deploy
 

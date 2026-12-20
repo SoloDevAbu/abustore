@@ -25,11 +25,14 @@ test('routes have crawlable unique titles, descriptions, content and working int
     assert.ok(description && !descriptions.has(description), route.path)
     titles.add(title)
     descriptions.add(description)
-    assert.equal(page.match(/<h1>/g)?.length, 1, route.path)
+    assert.equal(page.match(/<h1(?:\s[^>]*)?>/g)?.length, 1, route.path)
     assert.match(page, /<main id="main" tabindex="-1">/)
     assert.ok(!page.includes('<!--abu:'), route.path)
     for (const [, href] of page.matchAll(/href="(\/[^")]*)"/g)) {
       assert.ok(paths.has(href) || existsSync(join('dist', href)), href)
+    }
+    for (const [, id] of page.matchAll(/href="#([a-z0-9-]+)"/g)) {
+      assert.ok(page.includes('id="' + id + '"'), route.path + '#' + id)
     }
     assert.doesNotMatch(page, /<script(?! type="application\/ld\+json")/)
   }
