@@ -5,6 +5,7 @@ export type Product = {
   category: string
   short: string
   heading: string
+  heroLead: string
   intro: string
   platforms: readonly string[]
   maturity: 'preview' | 'development'
@@ -20,7 +21,8 @@ export const products: readonly Product[] = [
     slug: 'offline-developer-toolbox', name: 'Offline Developer Toolbox', category: 'Development', mark: 'code',
     seoTitle: 'Offline Developer Toolbox for Mac and Windows',
     short: 'Format JSON, compare payloads, and transform text on your computer.',
-    heading: 'Developer utilities that work offline',
+    heading: 'Format and compare JSON offline.',
+    heroLead: 'A desktop toolbox for JSON, text, encodings, and test data.',
     intro: 'When a payload needs debugging, open a dedicated desktop workspace instead of pasting it into a browser tool. Format and compare JSON, encode strings, generate sample data, or work in the plain-text and Markdown workspace.',
     platforms: desktop, maturity: 'preview',
     features: [
@@ -34,7 +36,8 @@ export const products: readonly Product[] = [
     slug: 'dynamic-notch', name: 'Dynamic Notch', category: 'Productivity', mark: 'notch',
     seoTitle: 'Dynamic Notch: Local Desktop Productivity Hub',
     short: 'Keep files, notes, timers, and shortcuts within reach.',
-    heading: 'A desktop shelf for the things you reach for',
+    heading: 'Keep files, notes, and timers within reach.',
+    heroLead: 'A desktop overlay for quick access without switching between apps.',
     intro: 'Set a file aside, capture a thought, or start a timer without hunting through open windows. Dynamic Notch groups everyday actions into a local desktop overlay.',
     platforms: desktop, maturity: 'preview',
     features: [
@@ -48,7 +51,8 @@ export const products: readonly Product[] = [
     slug: 'digital-asset-manager', name: 'Digital Asset Manager', category: 'Creative library', mark: 'assets',
     seoTitle: 'Digital Asset Manager: Offline Creative Library',
     short: 'Organize, search, and compare creative assets in a local library.',
-    heading: 'A searchable home for your creative assets',
+    heading: 'Organize and find creative assets locally.',
+    heroLead: 'A searchable desktop library for design references and production files.',
     intro: 'Build a local library for design references and production files. Browse it visually, narrow it with filters, and compare two versions before deciding which asset to use.',
     platforms: ['Apple silicon Mac', 'Windows x64', 'Linux x64 (development builds)'], maturity: 'preview',
     features: [
@@ -62,7 +66,8 @@ export const products: readonly Product[] = [
     slug: 'file-media-toolbox', name: 'File & Media Toolbox', category: 'File workflows', mark: 'media',
     seoTitle: 'File & Media Toolbox: Offline File Converter',
     short: 'Convert, resize, and organize files without sending them to a website.',
-    heading: 'Convert and edit files on your desktop',
+    heading: 'Convert images, video, and PDFs offline.',
+    heroLead: 'Batch-edit files and work with documents without uploading them.',
     intro: 'Work through a batch of photos, prepare a clip, or organize a PDF in one local workspace. Pick the operation and destination rather than uploading a source file to a converter.',
     platforms: desktop, maturity: 'preview',
     features: [
@@ -75,16 +80,17 @@ export const products: readonly Product[] = [
   {
     slug: 'offline-personal-search', name: 'Offline Personal Search', category: 'Personal search', mark: 'search',
     seoTitle: 'Offline Personal Search for Desktop Files',
-    short: 'A forthcoming local search workspace for files on your computer.',
-    heading: 'Find your own files without a cloud index',
-    intro: 'Offline Personal Search is in development. It is designed around a simple idea: search the files you choose to index without sending their contents to an online service.',
+    short: 'Find files by name, path, or supported text in folders you choose.',
+    heading: 'Search your files without a cloud index.',
+    heroLead: 'Find files by name, path, or supported text in folders you choose to index.',
+    intro: 'The development build indexes folders you select. Search your filenames, folder paths, and supported plain-text files, and narrow results by file type, date, or size. Indexing runs on demand and stays on your computer.',
     platforms: ['Apple silicon Mac (target)', 'Windows x64 (target)'], maturity: 'development',
     features: [
-      { title: 'Local file indexing', detail: 'Planned: build a searchable index from folders you explicitly choose.' },
-      { title: 'Find a document by more than its filename', detail: 'Planned: search supported document content alongside paths and metadata.' },
-      { title: 'Narrow a broad search', detail: 'Planned: use filters such as file type and modification date to reduce the result set.' },
+      { title: 'Local file indexing', detail: 'Build a local index from chosen folders and rescan manually when needed.' },
+      { title: 'Find a document by more than its filename', detail: 'Search filenames, folder paths, and supported text files such as TXT, Markdown, and CSV.' },
+      { title: 'Narrow a broad search', detail: 'Filter by type, extension, modification date, or size to reduce the result set.' },
     ],
-    note: 'These are planned capabilities, not released features. The current foundation does not scan or search files.',
+    note: 'The development build does not search inside PDFs or Office documents and does not run OCR. Apple silicon and Windows release checks are still pending.',
   },
 ]
 
