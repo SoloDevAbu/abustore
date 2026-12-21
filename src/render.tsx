@@ -4,6 +4,7 @@ import { Layout } from './components/Layout'
 import { articles } from './content/articles'
 import { products } from './content/catalog'
 import { site } from './config/site'
+import { appBreadcrumb, articleBreadcrumb, type Breadcrumb } from './config/breadcrumbs'
 import {
   ArticlePage, ArticlesPage, BundlePage, CatalogPage, HomePage, NotFoundPage, PrivacyPage, ProductPage,
 } from './pages/Pages'
@@ -14,6 +15,7 @@ type Route = {
   description: string
   view: ReactElement
   graph?: Record<string, unknown>
+  breadcrumb?: Breadcrumb
   index?: false
 }
 
@@ -25,15 +27,17 @@ export const routes: readonly Route[] = [
     title: app.seoTitle,
     description: app.short,
     view: <ProductPage app={app}/>,
+    breadcrumb: appBreadcrumb(app.name),
     graph: { '@type': 'SoftwareApplication', name: app.name, operatingSystem: app.platforms.join(', '), applicationCategory: app.category, creativeWorkStatus: app.maturity === 'development' ? 'In development' : 'Pre-release' },
   })),
-  { path: '/bundle/', title: 'All-app desktop software bundle', description: 'Explore the planned Abu Store bundle for local desktop work. Individual app and bundle prices will be announced before checkout opens.', view: <BundlePage/> },
-  { path: '/articles/', title: 'Articles & guides for working locally', description: 'Read practical guides and comparisons for offline desktop tools and creative workflows.', view: <ArticlesPage/> },
+  { path: '/bundle/', title: 'Five-app desktop software bundle', description: 'Explore the planned Abu Store bundle for local desktop work. Individual app and bundle prices will be announced before checkout opens.', view: <BundlePage/> },
+  { path: '/articles/', title: 'Articles & guides for working locally', description: 'Compare JSON API responses, organize local files, and choose offline desktop tools with practical examples.', view: <ArticlesPage/> },
   ...articles.map((article): Route => ({
     path: '/articles/' + article.slug + '/',
     title: article.title,
     description: article.description,
     view: <ArticlePage article={article}/>,
+    breadcrumb: articleBreadcrumb(article.title),
     graph: { '@type': 'Article', headline: article.title, publisher: { '@type': 'Organization', name: site.name } },
   })),
   { path: '/privacy/', title: 'Storefront privacy', description: 'What the Abu Store catalog collects and how it differs from desktop applications and future checkout.', view: <PrivacyPage/>, index: false },
@@ -50,8 +54,21 @@ export function renderDocument(template: string, route?: Route, origin?: string)
   const page = route ?? notFound
   const canonical = origin && page.index !== false ? new URL(page.path, origin).href : undefined
   const title = page.title + ' | ' + site.name
-  const graph = canonical && page.graph
-    ? JSON.stringify({ '@context': 'https://schema.org', ...page.graph, url: canonical, description: page.description }).replace(/</g, '\\u003c')
+  const nodes: Array<Record<string, unknown>> = []
+  if (canonical && page.graph) nodes.push({ ...page.graph, url: canonical, description: page.description })
+  if (canonical && origin && page.breadcrumb) {
+    const { parent, href, name } = page.breadcrumb
+    const trail = [
+      { name: 'Home', item: new URL('/', origin).href },
+      { name: parent, item: new URL(href, origin).href },
+      { name, item: canonical },
+    ]
+    nodes.push({ '@type': 'BreadcrumbList', itemListElement: trail.map((crumb, i) => ({
+      '@type': 'ListItem', position: i + 1, ...crumb,
+    })) })
+  }
+  const graph = nodes.length
+    ? JSON.stringify({ '@context': 'https://schema.org', '@graph': nodes }).replace(/</g, '\\u003c')
     : undefined
   const head = renderToStaticMarkup(<>
     <title>{title}</title>

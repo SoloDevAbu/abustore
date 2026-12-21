@@ -6,6 +6,8 @@ const appHeroes = [
   ['digital-asset-manager', 'Digital Asset Manager', 'Organize and find creative assets locally.'],
   ['file-media-toolbox', 'File & Media Toolbox', 'Convert images, video, and PDFs offline.'],
   ['offline-personal-search', 'Offline Personal Search', 'Search your files without a cloud index.'],
+  ['workspace-manager', 'Workspace Manager', 'Organize the desktop setups you use every day.'],
+  ['visual-knowledge-manager', 'Visual Knowledge Manager', 'A local canvas for notes and research.'],
 ] as const
 
 test('browse the store, the bundle, and the guides with JavaScript off', async ({ page }) => {
@@ -23,8 +25,8 @@ test('browse the store, the bundle, and the guides with JavaScript off', async (
   await expect(page).toHaveURL(/#availability$/)
   await expect(page.getByText('Purchases are not open yet.', { exact: false })).toBeVisible()
   await expect(page.getByRole('button', { name: /buy|purchase|checkout/i })).toHaveCount(0)
-  await page.getByRole('link', { name: /Explore the all-app bundle/ }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('The desktop collection, together.')
+  await page.getByRole('link', { name: /Explore the five-app bundle/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Five desktop apps, one bundle.')
   await page.getByRole('link', { name: 'Articles & guides', exact: true }).click()
   await page.getByRole('link', { name: /Asset libraries vs. desktop search/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Asset libraries vs. desktop search: which do you need?')
@@ -42,6 +44,18 @@ test('all product landing pages put the name, purpose and action above the fold'
     await expect(hero.getByRole('link', { name: /Explore features/ })).toBeInViewport()
     expect(await page.locator('body').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
   }
+})
+
+test('the new JSON guide is readable and the bundle excludes newer apps', async ({ page }) => {
+  await page.goto('/apps/offline-developer-toolbox/')
+  await page.getByRole('link', { name: /How to compare two JSON API responses offline/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to compare two JSON API responses offline')
+  await expect(page.getByRole('figure', { name: 'Exported diff' })).toContainText('/account/status')
+  expect(await page.locator('body').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
+  await page.goto('/bundle/')
+  const included = page.locator('#included')
+  await expect(included.locator('.product-link')).toHaveCount(5)
+  await expect(included.getByRole('link', { name: /Workspace Manager|Visual Knowledge Manager/ })).toHaveCount(0)
 })
 
 test('keyboard users can skip the header', async ({ page }) => {

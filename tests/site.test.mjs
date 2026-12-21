@@ -5,13 +5,29 @@ import { join } from 'node:path'
 import { routes } from '../.build/render.js'
 
 const html = (path) => readFileSync(join('dist', path, 'index.html'), 'utf8')
-test('pre-rendered catalog includes at least the five initial products', () => {
+test('pre-rendered catalog includes the new apps and preserves the bundle', () => {
   const apps = routes.filter(r => r.path.startsWith('/apps/') && r.path !== '/apps/')
-  assert.ok(apps.length >= 5)
+  assert.ok(apps.length >= 7)
   for (const app of apps) {
     assert.ok(html('/').includes('href="' + app.path + '"'))
-    assert.ok(html('/bundle/').includes('href="' + app.path + '"'))
+    assert.ok(html('/apps/').includes('href="' + app.path + '"'))
   }
+})
+test('new app pages are truthful and JSON guide links back to its product', () => {
+  for (const [slug, status] of [['workspace-manager', 'automatic capture and restore are planned'], ['visual-knowledge-manager', 'not a usable canvas yet']]) {
+    const app = html('/apps/' + slug + '/')
+    assert.ok(app.includes('In development'))
+    assert.ok(app.includes(status))
+    const included = html('/bundle/').split('id="included"')[1].split('</section>')[0]
+    assert.ok(!included.includes('/apps/' + slug + '/'))
+  }
+  const articlePath = '/articles/compare-json-api-responses-offline/'
+  const article = html(articlePath)
+  assert.match(article, /<pre><code>/)
+  assert.match(article, /9007199254740993/)
+  assert.match(article, /\/account\/status/)
+  assert.ok(article.includes('href="/apps/offline-developer-toolbox/"'))
+  assert.ok(html('/apps/offline-developer-toolbox/').includes('href="' + articlePath + '"'))
 })
 test('routes have crawlable unique titles, descriptions, content and working internal links', () => {
   const titles = new Set()
@@ -52,13 +68,21 @@ test('indexing only activates for deliberate production builds', () => {
     }
     assert.doesNotMatch(sitemap, /\/privacy\/|404\.html/)
     assert.match(robots, /Sitemap:/)
+    for (const route of routes.filter((page) => page.breadcrumb)) {
+      const script = html(route.path).match(/<script type="application\/ld\+json">([^<]+)<\/script>/)?.[1]
+      assert.ok(script, route.path)
+      const crumbs = JSON.parse(script)['@graph'].find((node) => node['@type'] === 'BreadcrumbList')
+      assert.deepEqual(crumbs.itemListElement.map(({ position, item }) => [position, item]), [
+        [1, origin + '/'], [2, origin + route.breadcrumb.href], [3, origin + route.path],
+      ])
+    }
     assert.match(html('/apps/offline-developer-toolbox/'), /"@type":"SoftwareApplication"/)
   } else {
     assert.ok(!existsSync('dist/sitemap.xml'))
     assert.doesNotMatch(robots, /Sitemap:/)
     for (const route of routes) {
       assert.match(html(route.path), /noindex,follow/)
-      assert.doesNotMatch(html(route.path), /rel="canonical"/)
+      assert.doesNotMatch(html(route.path), /rel="canonical"|application\/ld\+json/)
     }
   }
 })

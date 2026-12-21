@@ -80,6 +80,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
 :is(.art-tile-assets, .product-card-assets, .workflow-assets, .mark-assets) { --tint: #ece3f0; --tone: #583b67; }
 :is(.art-tile-media, .product-card-media, .workflow-media, .mark-media) { --tint: #f5e5bd; --tone: #6b4a0e; }
 :is(.art-tile-search, .product-card-search, .workflow-search, .mark-search) { --tint: #e1ebe5; --tone: #2e5647; }
+:is(.art-tile-workspace, .product-card-workspace, .workflow-workspace, .mark-workspace) { --tint: #eedfc8; --tone: #593815; }
+:is(.art-tile-knowledge, .product-card-knowledge, .workflow-knowledge, .mark-knowledge) { --tint: #f5e0dc; --tone: #78362f; }
 .app-mark { background: var(--tint); color: var(--tone); }
 .section { margin-block: 0 clamp(65px, 8vw, 112px); }
 .ruled { padding-top: clamp(23px, 4vw, 42px); border-top: 1px solid var(--line); }
@@ -147,6 +149,11 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
 .prose { max-width: 69ch; margin-bottom: 70px; }
 .prose h2 { margin-block: 29px 11px; font-size: clamp(1.65rem, 3vw, 2.25rem); line-height: 1.12; }
 .prose p + p { margin-top: 14px; }
+.code-example { margin: 17px 0; }
+.code-example figcaption { margin-bottom: 5px; font-weight: 700; font-size: .86rem; }
+.code-example pre { color: var(--panel-text); background: var(--panel); border-radius: 7px; padding: 15px; font: .85rem/1.55 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.guide-list { padding-left: 1.2rem; }
+.guide-list li + li { margin-top: 7px; }
 .site-footer { border-top: 1px solid var(--line); background: #eee8db; }
 .footer-grid { display: grid; grid-template-columns: 1.25fr 1fr .8fr; gap: 22px; padding-block: 43px; }
 .footer-grid p { margin-top: 10px; max-width: 31ch; }

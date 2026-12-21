@@ -3,11 +3,47 @@ export type Article = {
   title: string
   description: string
   category: string
-  sections: ReadonlyArray<{ title: string; paragraphs: readonly string[] }>
+  sections: ReadonlyArray<{ title: string; paragraphs: readonly string[]; examples?: ReadonlyArray<{ label: string; code: string }> }>
+  references?: ReadonlyArray<{ label: string; href: string }>
+  moreReading?: readonly string[]
   related: readonly string[]
 }
 
 export const articles: readonly Article[] = [
+  {
+    slug: 'compare-json-api-responses-offline',
+    title: 'How to compare two JSON API responses offline',
+    description: 'Find the field that changed, ignore reordered object keys, and keep large numeric IDs intact with this tested JSON diff example.',
+    category: 'Developer walkthrough',
+    sections: [
+      { title: '1. Start with both raw responses', paragraphs: [
+        'When a response changes after a deploy, compare its JSON structure instead of its lines. Two responses can have different whitespace or object key order and still contain the same values.',
+        'In the pre-release Offline Developer Toolbox, open JSON Compare. Paste the following synthetic inputs into Original and Revised. Use the raw response text. If another program has already rounded a numeric ID, a diff cannot recover the original digits.',
+      ], examples: [
+        { label: 'Original response', code: '{\n  "id": 9007199254740993,\n  "account": { "status": "pending", "tier": "standard" }\n}' },
+        { label: 'Revised response', code: '{\n  "account": { "tier": "standard", "status": "active" },\n  "id": 9007199254740993\n}' },
+      ] },
+      { title: '2. Read the changed field, not the changed lines', paragraphs: [
+        'The comparison returned zero additions, zero removals, and one modification. The path /account/status means the status field inside account. The object keys moved, but they are not reported as a change.',
+        'The export below is the verified result, formatted for readability. Both inputs were also run through the formatter, which kept 9007199254740993 exactly as written. This example was checked against the app’s JSON engine with synthetic data, not a live API.',
+      ], examples: [
+        { label: 'Exported diff', code: '{\n  "summary": { "added": 0, "removed": 0, "modified": 1 },\n  "changes": [\n    {\n      "path": "/account/status",\n      "change": "modified",\n      "before": "pending",\n      "after": "active"\n    }\n  ]\n}' },
+      ] },
+      { title: '3. Check whether array order is meaningful', paragraphs: [
+        'Array order is different. When the steps array changes from ["a", "b"] to ["b", "a"], the tested comparison reports changes at /steps/0 and /steps/1. That is useful for an ordered checklist. If your API returns an unordered collection, first decide which field uniquely identifies an item, then compare the matching records rather than assuming they kept their positions.',
+      ] },
+      { title: 'When you can change the API contract', paragraphs: [
+        'If an identifier is not used for arithmetic, consider sending it as a string in future API versions. For JSON numbers, software using common double-precision arithmetic only agrees exactly on integers within the interoperability range described in RFC 8259. Keep the original response before passing it through a parser you have not checked.',
+        'Use synthetic or approved sample data in shared bug reports. An offline comparison keeps the operation local, but the exported diff can still contain values from the source files.',
+      ] },
+    ],
+    references: [
+      { label: 'JSON Pointer syntax (RFC 6901)', href: 'https://www.rfc-editor.org/rfc/rfc6901' },
+      { label: 'JSON number interoperability (RFC 8259, section 6)', href: 'https://www.rfc-editor.org/rfc/rfc8259#section-6' },
+    ],
+    moreReading: ['choose-a-local-desktop-tool'],
+    related: ['offline-developer-toolbox'],
+  },
   {
     slug: 'choose-a-local-desktop-tool',
     title: 'When to choose a local desktop tool over a web tool',
