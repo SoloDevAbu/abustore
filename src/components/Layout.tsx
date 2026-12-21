@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react'
 import { site } from '../config/site'
+import type { Breadcrumb } from '../config/breadcrumbs'
 import { products } from '../content/catalog'
 
 export function Layout({ path, children }: { path: string; children: ReactNode }) {
@@ -20,7 +21,7 @@ export function Layout({ path, children }: { path: string; children: ReactNode }
         <div className="footer-grid">
           <div><Brand /><p>Offline desktop apps for work and creative projects.</p></div>
           <nav aria-label="Footer apps"><h2>Explore apps</h2>{products.map((app) => <a key={app.slug} href={'/apps/' + app.slug + '/'}>{app.name}</a>)}</nav>
-          <nav aria-label="Footer resources"><h2>Resources</h2><a href="/articles/">Articles &amp; guides</a><a href="/bundle/">All-app bundle</a><a href="/privacy/">Privacy</a></nav>
+          <nav aria-label="Footer resources"><h2>Resources</h2><a href="/articles/">Articles &amp; guides</a><a href="/bundle/">Five-app bundle</a><a href="/privacy/">Privacy</a></nav>
         </div>
         <div className="footer-note"><span>{site.name}</span><span>BUILT FOR LOCAL WORK</span></div>
       </div>
@@ -36,6 +37,6 @@ export function PageTop({ eyebrow, heading, lead }: { eyebrow: string; heading: 
   return <section className="shell page-top"><p className="eyebrow">{eyebrow}</p><h1>{heading}</h1><p className="lead">{lead}</p></section>
 }
 
-export function Crumb({ parent, href, name }: { parent: string; href: string; name: string }) {
+export function Crumb({ parent, href, name }: Breadcrumb) {
   return <nav className="shell crumb" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">/</span><a href={href}>{parent}</a><span aria-hidden="true">/</span><span aria-current="page">{name}</span></nav>
 }

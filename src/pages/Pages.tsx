@@ -3,8 +3,9 @@ import { ArticleGrid, ProductGrid } from '../components/Cards'
 import { Crumb, PageTop } from '../components/Layout'
 import { CollectionArtwork, ProductArtwork } from '../components/Showcase'
 import { articles, type Article } from '../content/articles'
-import { products, statusLabels, type Product } from '../content/catalog'
+import { bundleProducts, products, statusLabels, type Product } from '../content/catalog'
 import { store } from '../config/site'
+import { appBreadcrumb, articleBreadcrumb } from '../config/breadcrumbs'
 
 export function HomePage() {
   return <>
@@ -12,7 +13,7 @@ export function HomePage() {
       <div className="hero-copy">
         <p className="eyebrow signal"><i/> FOR MAC &amp; WINDOWS</p>
         <h1 id="home-title">Desktop apps<br/> that work <span>offline.</span></h1>
-        <p className="lead">Developer tools, a productivity overlay, an asset library, file conversion, and personal search. Keep your work on your computer.</p>
+        <p className="lead">Developer tools, file conversion, and a growing collection of desktop software. Keep your work on your computer.</p>
         <div className="actions"><a className="button" href="#apps">Explore all apps <Arrow direction="down"/></a><a className="plain-link" href="/bundle/">See the bundle <Arrow/></a></div>
         <p className="hero-note">Pre-release catalog. Explore what’s in development.</p>
       </div>
@@ -23,7 +24,7 @@ export function HomePage() {
       <ProductGrid products={products} />
     </section>
     <section className="shell section bundle-spot">
-      <div><p className="eyebrow">02 / THE BUNDLE</p><h2>Get the whole collection.</h2><p>Bundle pricing will be lower than buying every app individually.</p></div>
+      <div><p className="eyebrow">02 / THE BUNDLE</p><h2>Get the original five apps together.</h2><p>Bundle pricing will be lower than buying the included apps individually.</p></div>
       <a className="button button-light" href="/bundle/">Explore the bundle <Arrow/></a>
     </section>
     <section className="shell section ruled"><div className="section-top"><div><p className="eyebrow">03 / GUIDES</p><h2>Work locally, with less friction.</h2></div><a className="plain-link" href="/articles/">All articles <Arrow/></a></div><ArticleGrid articles={articles} /></section>
@@ -35,8 +36,9 @@ export function CatalogPage() {
 }
 
 export function ProductPage({ app }: { app: Product }) {
+  const relatedGuides = articles.filter((article) => article.related.includes(app.slug))
   return <>
-    <Crumb parent="Apps" href="/apps/" name={app.name}/>
+    <Crumb {...appBreadcrumb(app.name)}/>
     <section className="shell product-hero" aria-labelledby="app-title">
       <div className="hero-copy">
         <p className="eyebrow signal"><i/> {app.name}</p>
@@ -55,30 +57,37 @@ export function ProductPage({ app }: { app: Product }) {
     </section>
     <section id="availability" className="shell section compact ruled">
       <p className="eyebrow">02 / RELEASE STATUS</p><h2>Availability.</h2><p>{store.checkoutMessage}</p>
-      <div className="actions"><a className="plain-link" href="/bundle/">Explore the all-app bundle <Arrow/></a><a className="plain-link" href="/apps/">Back to all apps <Arrow/></a></div>
+      <div className="actions">{app.inBundle && <a className="plain-link" href="/bundle/">Explore the five-app bundle <Arrow/></a>}<a className="plain-link" href="/apps/">Back to all apps <Arrow/></a></div>
     </section>
+    {relatedGuides.length > 0 && <section className="shell section compact ruled" aria-labelledby="app-guides">
+      <h2 id="app-guides">Guides for this app.</h2><ArticleGrid articles={relatedGuides}/>
+    </section>}
   </>
 }
 
 export function BundlePage() {
   return <>
     <section className="shell hero" aria-labelledby="bundle-title">
-      <div className="hero-copy"><p className="eyebrow signal"><i/> THE ALL-APP BUNDLE</p><h1 id="bundle-title">The desktop collection, together.</h1>
-      <p className="lead">Buy individual apps when you only need one. If several fit your workflow, the planned bundle will cost less than buying them separately.</p>
+      <div className="hero-copy"><p className="eyebrow signal"><i/> THE FIVE-APP BUNDLE</p><h1 id="bundle-title">Five desktop apps, one bundle.</h1>
+      <p className="lead">The planned bundle brings together the five apps below for less than buying them separately. Other apps in the catalog are not part of this bundle.</p>
       <div className="actions"><a className="button" href="#included">See what’s included <Arrow direction="down"/></a></div></div>
-      <CollectionArtwork products={products}/>
+      <CollectionArtwork products={bundleProducts}/>
     </section>
-    <section id="included" className="shell section compact ruled"><h2>Planned bundle apps.</h2><ProductGrid products={products}/><p className="note">{store.checkoutMessage}</p></section>
+    <section id="included" className="shell section compact ruled"><h2>Planned bundle apps.</h2><ProductGrid products={bundleProducts}/><p className="note">{store.checkoutMessage}</p></section>
   </>
 }
 export function ArticlesPage() {
-  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Decide when a local tool is the better choice, and learn how to organize and find the files you use."/><section className="shell section compact"><h2 className="sr-only">Latest guides</h2><ArticleGrid articles={articles}/></section></>
+  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Practical guides to comparing JSON, organizing local files, and choosing when to work offline."/><section className="shell section compact"><h2 className="sr-only">Latest guides</h2><ArticleGrid articles={articles}/></section></>
 }
 
 export function ArticlePage({ article }: { article: Article }) {
-  return <><Crumb parent="Articles" href="/articles/" name={article.title}/><article>
+  const moreReading = articles.filter((other) => article.moreReading?.includes(other.slug))
+  return <><Crumb {...articleBreadcrumb(article.title)}/><article>
     <PageTop eyebrow={article.category} heading={article.title} lead={article.description}/>
-    <div className="shell prose">{article.sections.map(({title, paragraphs}) => <section key={title}><h2>{title}</h2>{paragraphs.map((p) => <p key={p}>{p}</p>)}</section>)}</div>
+    <div className="shell prose">{article.sections.map(({title, paragraphs, examples}) => <section key={title}><h2>{title}</h2>{paragraphs.map((p) => <p key={p}>{p}</p>)}{examples?.map(({label, code}) => <figure className="code-example" key={label}><figcaption>{label}</figcaption><pre><code>{code}</code></pre></figure>)}</section>)}
+      {!!article.references?.length && <section><h2>References</h2><ul className="guide-list">{article.references.map(({label, href}) => <li key={href}><a href={href}>{label}</a></li>)}</ul></section>}
+      {!!moreReading.length && <section><h2>Further reading</h2><ul className="guide-list">{moreReading.map((other) => <li key={other.slug}><a href={'/articles/' + other.slug + '/'}>{other.title}</a></li>)}</ul></section>}
+    </div>
     </article><section className="shell section compact ruled"><h2>Related apps.</h2><ProductGrid products={products.filter((p) => article.related.includes(p.slug))}/></section></>
 }
 

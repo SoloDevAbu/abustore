@@ -1,6 +1,6 @@
 # Abu Store
 
-A storefront for five local desktop apps, with room for future releases. The initial site is a catalog only: it does not take payments, distribute installers, or run analytics.
+A storefront for local desktop apps, including products in development. The planned bundle includes only the apps explicitly marked in the catalog. The initial site is a catalog only: it does not take payments, distribute installers, or run analytics.
 
 ## Run locally
 
