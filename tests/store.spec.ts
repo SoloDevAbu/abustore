@@ -65,3 +65,24 @@ test('keyboard users can skip the header', async ({ page }) => {
   await page.keyboard.press('Enter')
   await expect(page).toHaveURL(/#main$/)
 })
+
+test('resize guide is discoverable from the media toolbox and links back', async ({ page }) => {
+  await page.goto('/apps/file-media-toolbox/')
+  await page.getByRole('link', { name: 'How to batch-resize images offline on Mac and Windows' }).click()
+  await expect(page).toHaveURL('/articles/batch-resize-images-offline/')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to batch-resize images offline on Mac and Windows')
+  await expect(page.getByText(/1600 × 1200 from a 4000 × 3000 original/)).toBeVisible()
+  expect(await page.locator('body').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
+  await page.getByRole('main').getByRole('link', { name: /File & Media Toolbox/ }).click()
+  await expect(page).toHaveURL('/apps/file-media-toolbox/')
+})
+
+test('keyboard focus on the dark bundle CTA uses the lighter outline', async ({ page }) => {
+  await page.goto('/')
+  const link = page.getByRole('link', { name: 'Explore the bundle', exact: true })
+  for (let i = 0; i < 40 && !(await link.evaluate((el) => el === document.activeElement)); i++) {
+    await page.keyboard.press('Tab')
+  }
+  await expect(link).toBeFocused()
+  await expect(link).toHaveCSS('outline-color', 'rgb(243, 125, 87)')
+})
