@@ -7,6 +7,8 @@ import { bundleProducts, products, statusLabels, type Product } from '../content
 import { store } from '../config/site'
 import { appBreadcrumb, articleBreadcrumb } from '../config/breadcrumbs'
 
+const HOME_GUIDE_LIMIT = 4
+
 export function HomePage() {
   return <>
     <section className="shell hero" aria-labelledby="home-title">
@@ -27,7 +29,7 @@ export function HomePage() {
       <div><p className="eyebrow">02 / THE BUNDLE</p><h2>Get the original five apps together.</h2><p>Bundle pricing will be lower than buying the included apps individually.</p></div>
       <a className="button button-light" href="/bundle/">Explore the bundle <Arrow/></a>
     </section>
-    <section className="shell section ruled"><div className="section-top"><div><p className="eyebrow">03 / GUIDES</p><h2>Work locally, with less friction.</h2></div><a className="plain-link" href="/articles/">All articles <Arrow/></a></div><ArticleGrid articles={articles} /></section>
+    <section className="shell section ruled"><div className="section-top"><div><p className="eyebrow">03 / GUIDES</p><h2>Work locally, with less friction.</h2></div><a className="plain-link" href="/articles/">All articles <Arrow/></a></div><ArticleGrid articles={articles.slice(0, HOME_GUIDE_LIMIT)} /></section>
   </>
 }
 
@@ -60,7 +62,7 @@ export function ProductPage({ app }: { app: Product }) {
       <div className="actions">{app.inBundle && <a className="plain-link" href="/bundle/">Explore the five-app bundle <Arrow/></a>}<a className="plain-link" href="/apps/">Back to all apps <Arrow/></a></div>
     </section>
     {relatedGuides.length > 0 && <section className="shell section compact ruled" aria-labelledby="app-guides">
-      <h2 id="app-guides">Guides for this app.</h2><ArticleGrid articles={relatedGuides}/>
+      <h2 id="app-guides">Related guides</h2><ArticleGrid articles={relatedGuides}/>
     </section>}
   </>
 }
@@ -77,7 +79,7 @@ export function BundlePage() {
   </>
 }
 export function ArticlesPage() {
-  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Practical guides to comparing JSON, organizing local files, and choosing when to work offline."/><section className="shell section compact"><h2 className="sr-only">Latest guides</h2><ArticleGrid articles={articles}/></section></>
+  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Step-by-step guides and comparisons for everyday desktop work, with examples you can follow on your computer."/><section className="shell section compact"><h2 className="sr-only">Latest guides</h2><ArticleGrid articles={articles}/></section></>
 }
 
 export function ArticlePage({ article }: { article: Article }) {
