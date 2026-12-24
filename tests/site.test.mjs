@@ -90,3 +90,14 @@ test('indexing only activates for deliberate production builds', () => {
     }
   }
 })
+
+test('the guide hub lists every article and featured links stay capped on the homepage', () => {
+  const articlePaths = routes.map(r => r.path).filter(p => p.startsWith('/articles/') && p !== '/articles/')
+  const cardLinks = (path) => [...html(path).matchAll(/<article class="article-card">\s*<a href="(\/articles\/[^"/]+\/)">\s*<p class="eyebrow">[^<]+<\/p>\s*<h3[^>]*>[^<]+/g)].map(match => match[1])
+  assert.deepEqual(cardLinks('/articles/').sort(), articlePaths.sort())
+  const homeLinks = cardLinks('/')
+  assert.equal(homeLinks.length, Math.min(articlePaths.length, 4))
+  assert.match(html('/'), /href="\/articles\/"[^>]*>All articles/)
+  assert.match(html('/apps/offline-personal-search/'), /Related guides/)
+  assert.ok(html('/apps/offline-personal-search/').includes('href="/articles/search-inside-files-mac-windows/"'))
+})

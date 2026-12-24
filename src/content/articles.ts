@@ -45,6 +45,86 @@ export const articles: readonly Article[] = [
     related: ['offline-developer-toolbox'],
   },
   {
+    "slug": "search-inside-files-mac-windows",
+    "title": "How to search inside files on Mac and Windows",
+    "description": "Find a phrase inside a local text file with Finder or File Explorer, and check whether a missing result is an indexing problem.",
+    "category": "File workflow",
+    "sections": [
+      {
+        "title": "Make a two-file test",
+        "paragraphs": [
+          "These steps use Finder and File Explorer. You do not need Abu Store software. Use a local, non-synced folder so both files are available on your computer.",
+          "Save notes.txt with the line “The sample phrase is copper lighthouse.” Save copper lighthouse.txt with the line “This file is the filename-only control.” Use UTF-8 plain text. In TextEdit, choose Format → Make Plain Text before saving; on Windows, use Notepad. Check that both names actually end in .txt."
+        ]
+      },
+      {
+        "title": "Mac: start in the folder in Finder",
+        "paragraphs": [
+          "Open the sample folder in Finder. Type copper lighthouse in the search box and press Return. Choose the folder as the search scope rather than This Mac. Do not select a filename-only suggestion or add a Name criterion for this test.",
+          "Look for notes.txt and open it to confirm the phrase. The other file may appear because its name matches. A result is only evidence of a content match once you check what is inside."
+        ]
+      },
+      {
+        "title": "Windows: try the same search in File Explorer",
+        "paragraphs": [
+          "Open the sample folder in File Explorer and enter copper lighthouse in its search box. Open notes.txt if it appears. If only the file named copper lighthouse.txt appears, the name match does not establish that Explorer searched within the files.",
+          "If notes.txt is missing, check Windows Search indexing settings. Confirm the folder is included and that the .txt file type is set to index properties and file contents, not properties only. Allow time for any indexing changes."
+        ]
+      },
+      {
+        "title": "Check the contents directly if the index misses",
+        "paragraphs": [
+          "With either command below, first change to the sample folder. These checks are for the two .txt files in that folder, not subfolders, PDFs, Office documents, or scanned images. They read text without relying on the desktop search index.",
+          "The expected match is line 1 of notes.txt only. If the direct check finds it but Finder or Explorer does not, check search scope, exclusions, and indexing status before rebuilding an index. If both miss, open the file and confirm the phrase, extension, and location first."
+        ],
+        "examples": [
+          {
+            "label": "macOS Terminal",
+            "code": "grep -nFi 'copper lighthouse' ./*.txt"
+          },
+          {
+            "label": "Windows PowerShell",
+            "code": "Select-String -Path .\\*.txt -SimpleMatch -Pattern 'copper lighthouse'"
+          }
+        ]
+      },
+      {
+        "title": "When a dedicated local index makes sense",
+        "paragraphs": [
+          "If you repeatedly search the same set of folders by path, filename or plain text, explore the in-development Offline Personal Search below. Its development build indexes selected folders on demand. It does not search inside PDF or Office files or run OCR."
+        ]
+      }
+    ],
+    "references": [
+      {
+        "label": "Narrow Finder searches (Apple)",
+        "href": "https://support.apple.com/guide/mac-help/mh15155/mac"
+      },
+      {
+        "label": "Make plain text in TextEdit (Apple)",
+        "href": "https://support.apple.com/en-mide/guide/textedit/txtee6663a0e/1.20/mac/26"
+      },
+      {
+        "label": "Find files with File Explorer (Microsoft)",
+        "href": "https://support.microsoft.com/en-us/windows/experience/storage-filemanagement/find-your-files-and-apps-in-windows"
+      },
+      {
+        "label": "Windows search indexing (Microsoft)",
+        "href": "https://support.microsoft.com/en-us/windows/experience/performance-optimization/search-indexing-in-windows"
+      },
+      {
+        "label": "PowerShell Select-String (Microsoft)",
+        "href": "https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.utility/select-string"
+      }
+    ],
+    "moreReading": [
+      "organize-and-find-local-files"
+    ],
+    "related": [
+      "offline-personal-search"
+    ]
+  },
+  {
     slug: 'choose-a-local-desktop-tool',
     title: 'When to choose a local desktop tool over a web tool',
     description: 'A practical decision guide for files, text, and other inputs you would rather keep on your computer.',

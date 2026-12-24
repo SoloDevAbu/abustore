@@ -31,7 +31,7 @@ export const routes: readonly Route[] = [
     graph: { '@type': 'SoftwareApplication', name: app.name, operatingSystem: app.platforms.join(', '), applicationCategory: app.category, creativeWorkStatus: app.maturity === 'development' ? 'In development' : 'Pre-release' },
   })),
   { path: '/bundle/', title: 'Five-app desktop software bundle', description: 'Explore the planned Abu Store bundle for local desktop work. Individual app and bundle prices will be announced before checkout opens.', view: <BundlePage/> },
-  { path: '/articles/', title: 'Articles & guides for working locally', description: 'Compare JSON API responses, organize local files, and choose offline desktop tools with practical examples.', view: <ArticlesPage/> },
+  { path: '/articles/', title: 'Articles & guides for working locally', description: 'Learn how to work with local files and choose offline desktop tools with step-by-step examples and comparisons.', view: <ArticlesPage/> },
   ...articles.map((article): Route => ({
     path: '/articles/' + article.slug + '/',
     title: article.title,
