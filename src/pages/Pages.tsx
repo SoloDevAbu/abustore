@@ -1,5 +1,6 @@
 import { Arrow } from '../components/Arrow'
 import { ArticleGrid, ProductGrid } from '../components/Cards'
+import { Workflows } from '../components/Workflows'
 import { Crumb, PageTop } from '../components/Layout'
 import { CollectionArtwork, ProductArtwork } from '../components/Showcase'
 import { articles, type Article } from '../content/articles'
@@ -22,9 +23,10 @@ export function HomePage() {
     <section id="apps" className="shell section ruled">
       <div className="section-top"><div><p className="eyebrow">01 / THE COLLECTION</p><h2>Find your next desktop tool.</h2></div><a className="plain-link" href="/apps/">Browse the catalog <Arrow/></a></div>
       <ProductGrid products={products} />
+      <div className="actions"><a className="plain-link" href="/apps/#workflows">Explore app combinations <Arrow/></a></div>
     </section>
     <section className="shell section bundle-spot">
-      <div><p className="eyebrow">02 / THE BUNDLE</p><h2>Get the original five apps together.</h2><p>Bundle pricing will be lower than buying the included apps individually.</p></div>
+      <div><p className="eyebrow">02 / THE BUNDLE</p><h2>Explore the planned five-app bundle.</h2><p>Planned to cost less than the five apps bought separately. Purchases are not open yet.</p></div>
       <a className="button button-light" href="/bundle/">Explore the bundle <Arrow/></a>
     </section>
     <section className="shell section ruled"><div className="section-top"><div><p className="eyebrow">03 / GUIDES</p><h2>Work locally, with less friction.</h2></div><a className="plain-link" href="/articles/">All articles <Arrow/></a></div><ArticleGrid articles={articles} /></section>
@@ -32,7 +34,7 @@ export function HomePage() {
 }
 
 export function CatalogPage() {
-  return <><PageTop eyebrow="The collection" heading="Offline desktop apps." lead="Find a tool for your exact job: developing, organizing creative assets, editing files, staying focused, or searching locally."/><section className="shell section compact"><h2 className="sr-only">The app collection</h2><ProductGrid products={products}/></section></>
+  return <><PageTop eyebrow="The collection" heading="Offline desktop apps." lead="Find a tool for your exact job: developing, organizing creative assets, editing files, staying focused, or searching locally."/><section className="shell section compact"><h2 className="sr-only">The app collection</h2><ProductGrid products={products}/></section><Workflows/></>
 }
 
 export function ProductPage({ app }: { app: Product }) {
@@ -69,11 +71,12 @@ export function BundlePage() {
   return <>
     <section className="shell hero" aria-labelledby="bundle-title">
       <div className="hero-copy"><p className="eyebrow signal"><i/> THE FIVE-APP BUNDLE</p><h1 id="bundle-title">Five desktop apps, one bundle.</h1>
-      <p className="lead">The planned bundle brings together the five apps below for less than buying them separately. Other apps in the catalog are not part of this bundle.</p>
+      <p className="lead">The original five apps, planned to cost less together than separately. Other apps are not included.</p>
+      <p className="product-meta"><span className="badge">Not available to buy yet</span><span>Apple silicon Mac and Windows x64 focus. Check each app below for target platforms and development builds.</span></p>
       <div className="actions"><a className="button" href="#included">See what’s included <Arrow direction="down"/></a></div></div>
-      <CollectionArtwork products={bundleProducts}/>
+      <CollectionArtwork products={bundleProducts} platformCaption="PRE-RELEASE"/>
     </section>
-    <section id="included" className="shell section compact ruled"><h2>Planned bundle apps.</h2><ProductGrid products={bundleProducts}/><p className="note">{store.checkoutMessage}</p></section>
+    <section id="included" className="shell section compact ruled"><h2>Planned bundle apps.</h2><ProductGrid products={bundleProducts} showPlatforms/><p className="note">{store.checkoutMessage}</p></section>
   </>
 }
 export function ArticlesPage() {

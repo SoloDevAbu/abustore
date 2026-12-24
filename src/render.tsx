@@ -21,7 +21,7 @@ type Route = {
 
 export const routes: readonly Route[] = [
   { path: '/', title: 'Local desktop apps for work and creative projects', description: site.baseDescription, view: <HomePage/>, graph: { '@type': 'WebSite', name: site.name } },
-  { path: '/apps/', title: 'Explore all desktop apps', description: 'Find desktop apps for offline developer utilities, productivity, asset management, file conversion, and personal search.', view: <CatalogPage/> },
+  { path: '/apps/', title: 'Explore all desktop apps', description: 'Explore offline apps for development, productivity, file conversion, asset management, and personal search. Compare single tools and app combinations.', view: <CatalogPage/> },
   ...products.map((app): Route => ({
     path: '/apps/' + app.slug + '/',
     title: app.seoTitle,
