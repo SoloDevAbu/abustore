@@ -101,10 +101,13 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
 :is(.product-link, .article-card > a):focus-visible { outline: none; }
 .card-top { display: flex; align-items: start; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 .badge { border: 1px solid var(--line); background: var(--paper); color: #4a4236; border-radius: 4px; padding: 3px 7px; width: fit-content; line-height: 1.45; font-size: .67rem; font-weight: 720; white-space: nowrap; }
+.workflow-steps { display: grid; gap: 14px; margin: 16px 0 0; padding-left: 1.2rem; }
+.workflow-steps li > p { margin-top: 3px; }
 .product-card h3, .article-card h3 { margin-block: 6px 8px; }
 .link-arrow { display: inline-block; width: .9em; height: .9em; flex: none; vertical-align: -.07em; }
 .product-card h3 .link-arrow, .article-card h3 .link-arrow { color: var(--accent); width: .68em; height: .68em; }
 .product-card p:not(.eyebrow), .article-card p:not(.eyebrow), .feature p, .note, .site-footer p { color: var(--muted); font-size: .92rem; }
+.product-card p.card-platforms { border-top: 1px solid var(--line); margin-top: 12px; padding-top: 10px; font-size: .8rem; }
 .article-card > a { min-height: 158px; gap: 4px; padding: clamp(18px, 2.8vw, 29px); }
 .bundle-spot { display: flex; justify-content: space-between; gap: 22px; align-items: center; background: var(--panel); color: var(--panel-text); padding: clamp(25px, 5vw, 56px); border-radius: var(--radius); }
 .bundle-spot h2 { margin-block: 7px 11px; }
