@@ -11,6 +11,38 @@ export type Article = {
 
 export const articles: readonly Article[] = [
   {
+    slug: 'batch-resize-images-offline',
+    title: 'How to batch-resize images offline on Mac and Windows',
+    description: 'Resize batches with Preview or PowerToys without uploading your images. Preserve originals and verify both pixel dimensions and file size before delivery.',
+    category: 'File workflow',
+    sections: [
+      { title: 'Start with the delivery limit', paragraphs: [
+        'If a form accepts images up to 1,600 pixels on the longest side, make resized copies without cropping or stretching the originals. On Mac, use Preview; on Windows, use Microsoft PowerToys Image Resizer after installing it. Work in a local, non-synced folder if you also want to avoid cloud sync.',
+        'For this example, the expected landscape output is 1600 × 1200 from a 4000 × 3000 original. The expected portrait output is 1200 × 1600 from a 3000 × 4000 original. Each long edge is scaled by 0.4. A 1200 × 900 image already fits; leave it out of the resize batch.',
+      ] },
+      { title: 'Mac: resize copies in Preview', paragraphs: [
+        'Duplicate the images into a working folder before editing. Preview saves changes automatically. Open the copies in one Preview window, then select the landscape images in the thumbnail sidebar and choose Tools → Adjust Size.',
+        'Choose pixels and enable Scale proportionally and Resample image. Set the width to 1600 for the landscape batch. Repeat for the portrait batch, setting the height to 1600 instead. Try one file of each orientation first so you can confirm the proportions and the actual pixel dimensions.',
+      ] },
+      { title: 'Windows: use a square Fit preset in PowerToys', paragraphs: [
+        'Select the images in File Explorer and choose Resize with Image Resizer from the right-click menu. Choose a custom size or make a preset set to Fit, 1600 by 1600 pixels. Fit keeps the whole image and its proportions; Fill can crop, and Stretch can distort.',
+        'Leave original replacement off. Shrink Only prevents upscaling; it does not guarantee that a selected file will be skipped or copied without re-encoding. If an image already meets the limit, leave it out and copy it unchanged into the delivery folder if you need it there.',
+      ] },
+      { title: 'Check the delivery folder before sharing', paragraphs: [
+        'Reopen one landscape and one portrait output. Check the actual dimensions in Preview’s Inspector or in the file’s Details tab on Windows. Compare them with the expected dimensions above, and check orientation, sharpness and that the originals are untouched.',
+        'A pixel limit is not a file-size limit. If the upload form also sets a maximum in MB, check the size of the finished files. Adjust export quality or format only if needed and accepted by the recipient, then check again.',
+        'For a single resize job, the tools above are enough. If resizing is one step in a batch that also needs cropping, conversion or compression, see Abu Store’s pre-release File & Media Toolbox below.',
+      ] },
+    ],
+    references: [
+      { label: 'Resize images in Preview (Apple)', href: 'https://support.apple.com/guide/preview/prvw2015/mac' },
+      { label: 'Save files in Preview (Apple)', href: 'https://support.apple.com/guide/preview/save-files-prvw0b1e8d9e/mac' },
+      { label: 'Image Resizer in PowerToys (Microsoft)', href: 'https://learn.microsoft.com/en-us/windows/powertoys/image-resizer' },
+    ],
+    moreReading: ['choose-a-local-desktop-tool'],
+    related: ['file-media-toolbox'],
+  },
+  {
     slug: 'compare-json-api-responses-offline',
     title: 'How to compare two JSON API responses offline',
     description: 'Find the field that changed, ignore reordered object keys, and keep large numeric IDs intact with this tested JSON diff example.',

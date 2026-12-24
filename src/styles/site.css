@@ -113,6 +113,7 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
 .bundle-spot h2 { margin-block: 7px 11px; }
 .bundle-spot .eyebrow, .bundle-spot p { color: #e7d8c1; }
 .bundle-spot .button { flex-shrink: 0; }
+.bundle-spot .button-light:focus-visible { outline-color: var(--signal); }
 .page-top { padding-block: clamp(46px, 7vw, 94px) clamp(35px, 5vw, 65px); }
 .page-top h1 { max-width: 20ch; font-size: clamp(2.9rem, 6.5vw, 5.65rem); margin-block: .16em .26em; text-wrap: unset; }
 .compact h2 { margin-bottom: 18px; }
