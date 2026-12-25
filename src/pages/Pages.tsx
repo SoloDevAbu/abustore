@@ -36,7 +36,7 @@ export function HomePage() {
 }
 
 export function CatalogPage() {
-  return <><PageTop eyebrow="The collection" heading="Offline desktop apps." lead="Find a tool for your exact job: developing, organizing creative assets, editing files, staying focused, or searching locally."/><section className="shell section compact"><h2 className="sr-only">The app collection</h2><ProductGrid products={products}/></section><Workflows/></>
+  return <><PageTop eyebrow="The collection" heading="Offline desktop apps." lead="Find a tool for your exact job: developing, organizing creative assets, editing files, staying focused, or searching locally."><div className="actions"><a className="plain-link" href="#workflows">Jump to app combinations <Arrow direction="down"/></a></div></PageTop><section className="shell section compact"><h2 className="sr-only">The app collection</h2><ProductGrid products={products}/></section><Workflows/></>
 }
 
 export function ProductPage({ app }: { app: Product }) {
@@ -82,7 +82,7 @@ export function BundlePage() {
   </>
 }
 export function ArticlesPage() {
-  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Step-by-step guides and comparisons for everyday desktop work, with examples you can follow on your computer."/><section className="shell section compact"><h2 className="sr-only">Latest guides</h2><ArticleGrid articles={articles}/></section></>
+  return <><PageTop eyebrow="Resources" heading="Guides for working offline." lead="Step-by-step guides and comparisons for everyday desktop work, with examples you can follow on your computer."/><section className="shell section compact"><h2 className="sr-only">All guides</h2><ArticleGrid articles={articles}/></section></>
 }
 
 export function ArticlePage({ article }: { article: Article }) {

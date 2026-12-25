@@ -103,6 +103,8 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
 .badge { border: 1px solid var(--line); background: var(--paper); color: #4a4236; border-radius: 4px; padding: 3px 7px; width: fit-content; line-height: 1.45; font-size: .67rem; font-weight: 720; white-space: nowrap; }
 .workflow-steps { display: grid; gap: 14px; margin: 16px 0 0; padding-left: 1.2rem; }
 .workflow-steps li > p { margin-top: 3px; }
+.workflow-guide { border-top: 1px solid var(--line); margin-top: 16px; padding-top: 12px; }
+.workflow-guide a { font-weight: 650; }
 .product-card h3, .article-card h3 { margin-block: 6px 8px; }
 .link-arrow { display: inline-block; width: .9em; height: .9em; flex: none; vertical-align: -.07em; }
 .product-card h3 .link-arrow, .article-card h3 .link-arrow { color: var(--accent); width: .68em; height: .68em; }

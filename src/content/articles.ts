@@ -45,23 +45,33 @@ export const articles: readonly Article[] = [
   {
     slug: 'compare-json-api-responses-offline',
     title: 'How to compare two JSON API responses offline',
-    description: 'Find the field that changed, ignore reordered object keys, and keep large numeric IDs intact with this tested JSON diff example.',
+    description: 'Compare JSON files locally with Python and Git, or see a tested structured diff from Offline Developer Toolbox. Find changed fields without uploading data.',
     category: 'Developer walkthrough',
     sections: [
       { title: '1. Start with both raw responses', paragraphs: [
         'When a response changes after a deploy, compare its JSON structure instead of its lines. Two responses can have different whitespace or object key order and still contain the same values.',
-        'In the pre-release Offline Developer Toolbox, open JSON Compare. Paste the following synthetic inputs into Original and Revised. Use the raw response text. If another program has already rounded a numeric ID, a diff cannot recover the original digits.',
+        'Use the raw response text. If another program has already rounded a numeric ID, a diff cannot recover the original digits. Save the following synthetic inputs as original.json and revised.json in a scratch folder on your computer.',
       ], examples: [
         { label: 'Original response', code: '{\n  "id": 9007199254740993,\n  "account": { "status": "pending", "tier": "standard" }\n}' },
         { label: 'Revised response', code: '{\n  "account": { "tier": "standard", "status": "active" },\n  "id": 9007199254740993\n}' },
       ] },
-      { title: '2. Read the changed field, not the changed lines', paragraphs: [
+      { title: '2. Compare locally with Python and Git', paragraphs: [
+        'If Python 3 and Git are installed, open a terminal in your scratch folder. Run these three commands one at a time, stopping if either normalization command fails. On Windows, replace python3 with your installed Python 3 command, such as py -3 if the Windows launcher is available. The originals stay untouched; use different names for the sorted copies.',
+        'The sorted copies put object keys in the same order. Git then shows a text diff: a removed status line with pending and an added status line with active. With --no-index, exit code 1 means files differ, not necessarily that Git failed.',
+        'How we checked this: we ran these exact two inputs and commands with Python 3.12.16 and Git 2.56.1 on Linux. Only the status line changed, and both sorted files retained 9007199254740993 exactly.',
+        'This is a convenient normalization for ordinary JSON with unique object keys, not a general lossless comparison. Duplicate keys can be collapsed, decimal fractions may be rounded when parsed as floating point, and arrays retain their order.',
+      ], examples: [
+        { label: 'Local comparison commands', code: 'python3 -m json.tool --sort-keys original.json original.sorted.json\npython3 -m json.tool --sort-keys revised.json revised.sorted.json\ngit --no-pager diff --no-index -- original.sorted.json revised.sorted.json' },
+        { label: 'Observed changed lines', code: '-        "status": "pending",\n+        "status": "active",' },
+      ] },
+      { title: '3. Structured changes in Offline Developer Toolbox', paragraphs: [
+        'In the separate pre-release app example, we used JSON Compare with the same synthetic inputs as Original and Revised. The app is not available to buy yet.',
         'The comparison returned zero additions, zero removals, and one modification. The path /account/status means the status field inside account. The object keys moved, but they are not reported as a change.',
         'The export below is the verified result, formatted for readability. Both inputs were also run through the formatter, which kept 9007199254740993 exactly as written. This example was checked against the app’s JSON engine with synthetic data, not a live API.',
       ], examples: [
         { label: 'Exported diff', code: '{\n  "summary": { "added": 0, "removed": 0, "modified": 1 },\n  "changes": [\n    {\n      "path": "/account/status",\n      "change": "modified",\n      "before": "pending",\n      "after": "active"\n    }\n  ]\n}' },
       ] },
-      { title: '3. Check whether array order is meaningful', paragraphs: [
+      { title: '4. Check whether array order is meaningful', paragraphs: [
         'Array order is different. When the steps array changes from ["a", "b"] to ["b", "a"], the tested comparison reports changes at /steps/0 and /steps/1. That is useful for an ordered checklist. If your API returns an unordered collection, first decide which field uniquely identifies an item, then compare the matching records rather than assuming they kept their positions.',
       ] },
       { title: 'When you can change the API contract', paragraphs: [
@@ -70,6 +80,8 @@ export const articles: readonly Article[] = [
       ] },
     ],
     references: [
+      { label: 'Python JSON command-line interface', href: 'https://docs.python.org/3.13/library/json.html#command-line-interface' },
+      { label: 'Git diff documentation', href: 'https://git-scm.com/docs/git-diff' },
       { label: 'JSON Pointer syntax (RFC 6901)', href: 'https://www.rfc-editor.org/rfc/rfc6901' },
       { label: 'JSON number interoperability (RFC 8259, section 6)', href: 'https://www.rfc-editor.org/rfc/rfc8259#section-6' },
     ],
