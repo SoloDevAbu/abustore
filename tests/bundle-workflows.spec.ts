@@ -44,3 +44,25 @@ test('discover a complementary app pair from home and follow each product link',
   await assets.click()
   await expect(page).toHaveURL('/apps/digital-asset-manager/')
 })
+
+test('direct catalog visitors can jump to each workflow and follow its first-step guide', async ({ page }) => {
+  await page.goto('/apps/')
+  const jump = page.getByRole('link', { name: 'Jump to app combinations' })
+  await expect(jump).toBeInViewport({ ratio: 1 })
+  for (let i = 0; i < 15 && !(await jump.evaluate(el => el === document.activeElement)); i++) {
+    await page.keyboard.press('Tab')
+  }
+  await expect(jump).toBeFocused()
+  await page.keyboard.press('Enter')
+  await expect(page).toHaveURL(/\/apps\/#workflows$/)
+  const section = page.getByRole('region', { name: 'Choose tools that work well together.' })
+  await section.getByRole('link', { name: 'Resize a batch of images on Mac or Windows' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to batch-resize images offline on Mac and Windows')
+  await page.goBack()
+  await section.getByRole('link', { name: 'Compare two JSON responses with the worked example' }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to compare two JSON API responses offline')
+  await expect(page.getByRole('figure', { name: 'Local comparison commands' })).toContainText('git --no-pager diff --no-index')
+  await expect(page.getByRole('figure', { name: 'Observed changed lines' })).toContainText('"status": "active"')
+  await expect(page.getByRole('figure', { name: 'Exported diff' })).toContainText('/account/status')
+  expect(await page.locator('body').evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
+})

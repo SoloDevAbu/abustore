@@ -33,8 +33,8 @@ function Brand() {
   return <a className="brand" href="/"><img width="33" height="33" alt="" src="/mark.svg"/>{site.name}</a>
 }
 
-export function PageTop({ eyebrow, heading, lead }: { eyebrow: string; heading: string; lead: string }) {
-  return <section className="shell page-top"><p className="eyebrow">{eyebrow}</p><h1>{heading}</h1><p className="lead">{lead}</p></section>
+export function PageTop({ eyebrow, heading, lead, children }: { eyebrow: string; heading: string; lead: string; children?: ReactNode }) {
+  return <section className="shell page-top"><p className="eyebrow">{eyebrow}</p><h1>{heading}</h1><p className="lead">{lead}</p>{children}</section>
 }
 
 export function Crumb({ parent, href, name }: Breadcrumb) {
