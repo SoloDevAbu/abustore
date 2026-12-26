@@ -1,9 +1,11 @@
+import { jsonPractice, textPractice, type PracticeFile } from './practice'
+
 export type Article = {
   slug: string
   title: string
   description: string
   category: string
-  sections: ReadonlyArray<{ title: string; paragraphs: readonly string[]; examples?: ReadonlyArray<{ label: string; code: string }> }>
+  sections: ReadonlyArray<{ title: string; paragraphs: readonly string[]; examples?: ReadonlyArray<{ label: string; code: string }>; practice?: readonly PracticeFile[] }>
   references?: ReadonlyArray<{ label: string; href: string }>
   moreReading?: readonly string[]
   related: readonly string[]
@@ -50,10 +52,10 @@ export const articles: readonly Article[] = [
     sections: [
       { title: '1. Start with both raw responses', paragraphs: [
         'When a response changes after a deploy, compare its JSON structure instead of its lines. Two responses can have different whitespace or object key order and still contain the same values.',
-        'Use the raw response text. If another program has already rounded a numeric ID, a diff cannot recover the original digits. Save the following synthetic inputs as original.json and revised.json in a scratch folder on your computer.',
-      ], examples: [
-        { label: 'Original response', code: '{\n  "id": 9007199254740993,\n  "account": { "status": "pending", "tier": "standard" }\n}' },
-        { label: 'Revised response', code: '{\n  "account": { "tier": "standard", "status": "active" },\n  "id": 9007199254740993\n}' },
+        'Use the raw response text. If another program has already rounded a numeric ID, a diff cannot recover the original digits. Download the two synthetic practice files into a fresh scratch folder, or save the inline examples manually as original.json and revised.json.',
+      ], practice: [jsonPractice.original, jsonPractice.revised], examples: [
+        { label: 'Original response', code: jsonPractice.original.content },
+        { label: 'Revised response', code: jsonPractice.revised.content },
       ] },
       { title: '2. Compare locally with Python and Git', paragraphs: [
         'If Python 3 and Git are installed, open a terminal in your scratch folder. Run these three commands one at a time, stopping if either normalization command fails. On Windows, replace python3 with your installed Python 3 command, such as py -3 if the Windows launcher is available. The originals stay untouched; use different names for the sorted copies.',
@@ -96,9 +98,10 @@ export const articles: readonly Article[] = [
     "sections": [
       {
         "title": "Make a two-file test",
+        practice: [textPractice.match, textPractice.control],
         "paragraphs": [
           "These steps use Finder and File Explorer. You do not need Abu Store software. Use a local, non-synced folder so both files are available on your computer.",
-          "Save notes.txt with the line “The sample phrase is copper lighthouse.” Save copper lighthouse.txt with the line “This file is the filename-only control.” Use UTF-8 plain text. In TextEdit, choose Format → Make Plain Text before saving; on Windows, use Notepad. Check that both names actually end in .txt."
+          `Download both synthetic practice files into the same fresh folder, or create them manually. Save notes.txt with the line “${textPractice.match.content.trim()}” Save copper lighthouse.txt with the line “${textPractice.control.content.trim()}” Use UTF-8 plain text. In TextEdit, choose Format → Make Plain Text before saving; on Windows, use Notepad. Check that both names actually end in .txt.`
         ]
       },
       {

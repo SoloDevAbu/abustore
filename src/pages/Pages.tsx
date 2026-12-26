@@ -4,6 +4,7 @@ import { Workflows } from '../components/Workflows'
 import { Crumb, PageTop } from '../components/Layout'
 import { CollectionArtwork, ProductArtwork } from '../components/Showcase'
 import { articles, type Article } from '../content/articles'
+import { practicePath } from '../content/practice'
 import { bundleProducts, products, statusLabels, type Product } from '../content/catalog'
 import { store } from '../config/site'
 import { appBreadcrumb, articleBreadcrumb } from '../config/breadcrumbs'
@@ -41,6 +42,8 @@ export function CatalogPage() {
 
 export function ProductPage({ app }: { app: Product }) {
   const relatedGuides = articles.filter((article) => article.related.includes(app.slug))
+  const heroGuide = app.heroGuide
+  if (heroGuide && !relatedGuides.some(article => article.slug === heroGuide.slug)) throw new Error('Invalid hero guide: ' + app.slug)
   return <>
     <Crumb {...appBreadcrumb(app.name)}/>
     <section className="shell product-hero" aria-labelledby="app-title">
@@ -48,8 +51,8 @@ export function ProductPage({ app }: { app: Product }) {
         <p className="eyebrow signal"><i/> {app.name}</p>
         <h1 id="app-title">{app.heading}</h1>
         <p className="lead">{app.heroLead}</p>
-        <div className="actions"><a className="button" href="#features">Explore features <Arrow direction="down"/></a><a className="plain-link" href="#availability">Availability <Arrow/></a></div>
-        <div className="product-meta"><span className="badge">{statusLabels[app.maturity]}</span><span>{app.platforms.join(' · ')}</span></div>
+        <div className="actions"><a className="button" href="#features">Explore features <Arrow direction="down"/></a>{heroGuide ? <a className="plain-link" href={'/articles/' + heroGuide.slug + '/'}>{heroGuide.label} <Arrow/></a> : <a className="plain-link" href="#availability">Availability <Arrow/></a>}</div>
+        <div className="product-meta">{heroGuide ? <a className="badge" href="#availability">{statusLabels[app.maturity]} · Availability</a> : <span className="badge">{statusLabels[app.maturity]}</span>}<span>{app.platforms.join(' · ')}</span></div>
       </div>
       <ProductArtwork app={app}/>
     </section>
@@ -89,7 +92,7 @@ export function ArticlePage({ article }: { article: Article }) {
   const moreReading = articles.filter((other) => article.moreReading?.includes(other.slug))
   return <><Crumb {...articleBreadcrumb(article.title)}/><article>
     <PageTop eyebrow={article.category} heading={article.title} lead={article.description}/>
-    <div className="shell prose">{article.sections.map(({title, paragraphs, examples}) => <section key={title}><h2>{title}</h2>{paragraphs.map((p) => <p key={p}>{p}</p>)}{examples?.map(({label, code}) => <figure className="code-example" key={label}><figcaption>{label}</figcaption><pre><code>{code}</code></pre></figure>)}</section>)}
+    <div className="shell prose">{article.sections.map(({title, paragraphs, examples, practice}) => <section key={title}><h2>{title}</h2>{paragraphs.map((p) => <p key={p}>{p}</p>)}{!!practice?.length && <div className="practice-files"><strong>Synthetic practice files (not app installers)</strong><ul className="guide-list">{practice.map(file => <li key={file.file}><a href={practicePath(article.slug, file)} download={file.filename}>Download {file.filename}</a></li>)}</ul></div>}{examples?.map(({label, code}) => <figure className="code-example" key={label}><figcaption>{label}</figcaption><pre><code>{code}</code></pre></figure>)}</section>)}
       {!!article.references?.length && <section><h2>References</h2><ul className="guide-list">{article.references.map(({label, href}) => <li key={href}><a href={href}>{label}</a></li>)}</ul></section>}
       {!!moreReading.length && <section><h2>Further reading</h2><ul className="guide-list">{moreReading.map((other) => <li key={other.slug}><a href={'/articles/' + other.slug + '/'}>{other.title}</a></li>)}</ul></section>}
     </div>

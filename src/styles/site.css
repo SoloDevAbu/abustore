@@ -200,3 +200,5 @@ h3 { font-size: clamp(1.2rem, 2vw, 1.65rem); letter-spacing: -.043em; }
   .section-top { align-items: start; flex-direction: column; gap: 9px; }
   .art-meta { font-size: .59rem; }
 }
+
+.practice-files { margin-block: 16px; padding: 16px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); }
