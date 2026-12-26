@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { renderDocument, routes, practiceFiles } from '../.build/render.js'
+import { checkCommerce, renderDocument, renderLlms, routes, practiceFiles } from '../.build/render.js'
 
 function productionOrigin(env) {
   if (env.ABU_INDEXABLE !== 'true') return
@@ -12,6 +12,9 @@ function productionOrigin(env) {
   }
   return url.origin
 }
+
+const problems = checkCommerce()
+if (problems.length) throw new Error('Fix src/config/commerce.ts before building:\n- ' + problems.join('\n- '))
 
 const origin = productionOrigin(process.env)
 const template = await readFile('dist/index.html', 'utf8')
@@ -36,8 +39,13 @@ for (const sample of practiceFiles) {
   await writeFile(file, sample.content, 'utf8')
 }
 await writeFile('dist/404.html', renderDocument(template))
-const robots = 'User-agent: *\nAllow: /\n' + (origin ? 'Sitemap: ' + origin + '/sitemap.xml\n' : '')
+// Everything is open to every crawler. The AI search crawlers are named so the intent is explicit
+// and so a later rule for other bots does not catch them by accident.
+const searchBots = ['Googlebot', 'Bingbot', 'OAI-SearchBot', 'ChatGPT-User', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot']
+const robots = searchBots.map((bot) => 'User-agent: ' + bot + '\n').join('') + 'Allow: /\n\nUser-agent: *\nAllow: /\n' +
+  (origin ? '\nSitemap: ' + origin + '/sitemap.xml\n' : '')
 await writeFile('dist/robots.txt', robots)
+await writeFile('dist/llms.txt', renderLlms(origin))
 if (origin) {
   const urls = routes.filter((p) => p.index !== false).map((p) => new URL(p.path, origin).href.replace(/&/g, '&amp;'))
   await writeFile('dist/sitemap.xml', '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +

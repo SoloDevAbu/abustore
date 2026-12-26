@@ -1,19 +1,18 @@
 import type { Product } from './catalog'
 
 type Scene = {
-  title: string
-  command: string
-  entries: readonly [string, string, string]
-  detail: string
+  /** Describes the illustration for people who cannot see it. */
+  alt: string
+  /** Home page headline for the app: the job it does, in one line. */
+  job: string
 }
 
 export const scenes: Record<Product['mark'], Scene> = {
-  code: { title: 'JSON workspace', command: 'Format → compare → export', entries: ['response.json', 'Indent · 2 spaces', 'Compare changes'], detail: 'A cleaner payload, still on your desktop.' },
-  notch: { title: 'Quick access', command: 'Keep your next action close', entries: ['File shelf', 'Quick notes', 'Focus timer'], detail: 'The tools you reach for, without switching apps.' },
-  assets: { title: 'Creative library', command: 'Tag → filter → compare', entries: ['References', 'Design exports', 'Smart folders'], detail: 'Find the version worth keeping.' },
-  media: { title: 'Batch conversion', command: 'Pick files → choose an output', entries: ['Image → WebP', 'Video → trim', 'PDF → split'], detail: 'Process a batch without uploading it.' },
-  search: { title: 'Personal search', command: 'Search chosen folders', entries: ['Filename', 'Folder path', 'Supported text'], detail: 'Search the files you choose to index.' },
-  workspace: { title: 'Workspace library', command: 'Create, name, and organize', entries: ['Development', 'Study', 'Personal'], detail: 'Example workspace records. Restore is planned.' },
-  knowledge: { title: 'Research canvas concept', command: 'Planned workflow', entries: ['Collect references', 'Arrange notes', 'Connect related ideas'], detail: 'Concept illustration of planned canvas tools.' },
-
+  code: { alt: 'Illustration: two JSON files side by side with one changed field, account status, highlighted.', job: 'Compare two API responses and see the one field that changed.' },
+  notch: { alt: 'Illustration: a panel at the top of the screen holding files, a Pomodoro timer and a quick note.', job: 'Files, notes and timers, one glance away.' },
+  assets: { alt: 'Illustration: a library of design files with tags, star ratings and smart folders.', job: 'Tag, rate and compare every design file you keep.' },
+  media: { alt: 'Illustration: a batch of photos being resized to 1600 pixels and saved as WebP.', job: 'Resize a whole folder of photos in one go.' },
+  search: { alt: 'Illustration: a search for a phrase, with matches found inside text files and in a file name.', job: 'Search inside the folders you choose.' },
+  workspace: { alt: 'Illustration: a library of named workspace records for development, study and video work.', job: 'Keep a named setup for each kind of work.' },
+  knowledge: { alt: 'Concept drawing: notes, bookmarks and references linked on a canvas. These tools are planned.', job: 'A planned canvas for notes and research.' },
 }
