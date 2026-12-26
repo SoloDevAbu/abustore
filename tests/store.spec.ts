@@ -21,7 +21,7 @@ test('browse the store, the bundle, and the guides with JavaScript off', async (
   await page.locator('#apps').getByRole('link', { name: /Developer Toolbox/ }).click()
   await expect(page).toHaveURL(/\/apps\/offline-developer-toolbox\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Format and compare JSON offline.')
-  await page.getByRole('link', { name: 'Availability', exact: true }).click()
+  await page.getByRole('link', { name: /Availability/ }).click()
   await expect(page).toHaveURL(/#availability$/)
   await expect(page.getByText('Purchases are not open yet.', { exact: false })).toBeVisible()
   await expect(page.getByRole('button', { name: /buy|purchase|checkout/i })).toHaveCount(0)

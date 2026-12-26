@@ -2,6 +2,7 @@ import type { ReactElement } from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { Layout } from './components/Layout'
 import { articles } from './content/articles'
+import { practicePath } from './content/practice'
 import { products } from './content/catalog'
 import { site } from './config/site'
 import { appBreadcrumb, articleBreadcrumb, type Breadcrumb } from './config/breadcrumbs'
@@ -18,6 +19,9 @@ type Route = {
   breadcrumb?: Breadcrumb
   index?: false
 }
+
+export const practiceFiles = articles.flatMap(article => article.sections.flatMap(section =>
+  (section.practice ?? []).map(file => ({ path: practicePath(article.slug, file), content: file.content }))))
 
 export const routes: readonly Route[] = [
   { path: '/', title: 'Local desktop apps for work and creative projects', description: site.baseDescription, view: <HomePage/>, graph: { '@type': 'WebSite', name: site.name } },

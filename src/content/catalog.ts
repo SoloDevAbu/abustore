@@ -6,6 +6,7 @@ export type Product = {
   short: string
   heading: string
   heroLead: string
+  heroGuide?: { slug: string; label: string }
   intro: string
   platforms: readonly string[]
   maturity: 'preview' | 'development'
@@ -23,6 +24,7 @@ export const products: readonly Product[] = [
     seoTitle: 'Offline Developer Toolbox for Mac and Windows',
     short: 'Format JSON, compare payloads, and transform text on your computer.',
     heading: 'Format and compare JSON offline.',
+    heroGuide: { slug: 'compare-json-api-responses-offline', label: 'Read the JSON comparison guide' },
     heroLead: 'A desktop toolbox for JSON, text, encodings, and test data.',
     intro: 'When a payload needs debugging, open a dedicated desktop workspace instead of pasting it into a browser tool. Format and compare JSON, encode strings, generate sample data, or work in the plain-text and Markdown workspace.',
     platforms: desktop, maturity: 'preview',
@@ -68,6 +70,7 @@ export const products: readonly Product[] = [
     seoTitle: 'File & Media Toolbox: Offline File Converter',
     short: 'Convert, resize, and organize files without sending them to a website.',
     heading: 'Convert images, video, and PDFs offline.',
+    heroGuide: { slug: 'batch-resize-images-offline', label: 'Read the batch resize guide' },
     heroLead: 'Batch-edit files and work with documents without uploading them.',
     intro: 'Work through a batch of photos, prepare a clip, or organize a PDF in one local workspace. Pick the operation and destination rather than uploading a source file to a converter.',
     platforms: desktop, maturity: 'preview',
@@ -83,6 +86,7 @@ export const products: readonly Product[] = [
     seoTitle: 'Offline Personal Search for Desktop Files',
     short: 'Find files by name, path, or supported text in folders you choose.',
     heading: 'Search your files without a cloud index.',
+    heroGuide: { slug: 'search-inside-files-mac-windows', label: 'Read the file search guide' },
     heroLead: 'Find files by name, path, or supported text in folders you choose to index.',
     intro: 'The development build indexes folders you select. Search your filenames, folder paths, and supported plain-text files, and narrow results by file type, date, or size. Indexing runs on demand and stays on your computer.',
     platforms: ['Apple silicon Mac (target)', 'Windows x64 (target)'], maturity: 'development',

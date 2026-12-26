@@ -1,6 +1,6 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, join } from 'node:path'
-import { renderDocument, routes } from '../.build/render.js'
+import { renderDocument, routes, practiceFiles } from '../.build/render.js'
 
 function productionOrigin(env) {
   if (env.ABU_INDEXABLE !== 'true') return
@@ -24,6 +24,16 @@ for (const route of routes) {
   const file = join('dist', route.path, 'index.html')
   await mkdir(dirname(file), { recursive: true })
   await writeFile(file, renderDocument(template, route, origin))
+}
+const samplePaths = new Set()
+for (const sample of practiceFiles) {
+  if (!/^\/samples\/[a-z0-9-]+\/[a-z0-9-]+\.(json|txt)$/.test(sample.path) || samplePaths.has(sample.path)) {
+    throw new Error('Invalid or duplicate practice file: ' + sample.path)
+  }
+  samplePaths.add(sample.path)
+  const file = join('dist', sample.path)
+  await mkdir(dirname(file), { recursive: true })
+  await writeFile(file, sample.content, 'utf8')
 }
 await writeFile('dist/404.html', renderDocument(template))
 const robots = 'User-agent: *\nAllow: /\n' + (origin ? 'Sitemap: ' + origin + '/sitemap.xml\n' : '')
