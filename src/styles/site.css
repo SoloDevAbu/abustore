@@ -289,6 +289,9 @@ a:hover > .text-link .icon, .text-link:hover .icon { transform: translateX(3px);
   .route-web ol::before { top: 45px; }
   .route-local li::before { width: 72px; height: 72px; margin-left: -36px; }
   .faq details p { padding-right: 0; }
+  .price-table :is(th, td):nth-child(2) { display: none; }
+  .price-table :is(th, td) { padding-right: 10px; font-size: .92rem; }
+  .price-table tbody th a { gap: 10px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }

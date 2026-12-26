@@ -96,6 +96,8 @@ test('the hero desktop switches apps with the mouse and the arrow keys, without 
 test('prices, downloads and support say plainly that nothing is on sale yet', async ({ page }) => {
   await page.goto('/pricing/')
   await expect(page.getByRole('table').getByText('Not set yet')).toHaveCount(7)
+  // The price must be readable on a phone without scrolling the table sideways.
+  expect(await page.locator('.price-scroll').evaluate(el => el.scrollWidth - el.clientWidth)).toBeLessThanOrEqual(0)
   await page.goto('/download/')
   await expect(page.getByText('There is nothing to download yet.', { exact: false })).toBeVisible()
   await expect(page.getByRole('heading', { level: 2, name: 'Windows' })).toBeVisible()
