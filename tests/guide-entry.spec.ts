@@ -13,10 +13,9 @@ test('product first screens offer a practical guide and keep availability access
     const hero = page.locator('.product-hero')
     const guide = hero.getByRole('link', { name: label })
     await expect(guide).toBeInViewport({ ratio: 1 })
-    await expect(hero.locator('.product-meta')).toBeInViewport({ ratio: 1 })
-    await expect(hero.getByRole('link', { name: /Explore features/ })).toBeInViewport({ ratio: 1 })
-    const availability = hero.getByRole('link', { name: /Availability/ })
-    await expect(availability).toHaveAttribute('href', '#availability')
+    await expect(hero.locator('.status')).toBeInViewport({ ratio: 1 })
+    await expect(hero.getByRole('link', { name: 'See what it does' })).toBeInViewport({ ratio: 1 })
+    await expect(page.locator('#availability')).toContainText('not on sale yet')
     for (let i = 0; i < 14 && !(await guide.evaluate(el => el === document.activeElement)); i++) {
       await page.keyboard.press('Tab')
     }

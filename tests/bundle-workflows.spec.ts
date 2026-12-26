@@ -8,9 +8,9 @@ const productHrefs = bundleSlugs.map(slug => '/apps/' + slug + '/').sort()
 
 test('bundle clearly explains availability and platform scope before purchase', async ({ page }) => {
   await page.goto('/bundle/')
-  const hero = page.getByRole('region', { name: 'Five desktop apps, one bundle.' })
-  await expect(hero.getByText('Not available to buy yet')).toBeInViewport({ ratio: 1 })
-  await expect(hero.getByText(/Apple silicon Mac and Windows x64 focus/)).toBeInViewport({ ratio: 1 })
+  const hero = page.getByRole('region', { name: 'Five desktop apps, one bundle' })
+  await expect(hero.getByText('Not on sale yet')).toBeInViewport({ ratio: 1 })
+  await expect(hero.getByText(/For Apple silicon Mac and Windows x64/)).toBeInViewport({ ratio: 1 })
   const cta = hero.getByRole('link', { name: /See what’s included/ })
   await expect(cta).toBeInViewport({ ratio: 1 })
   await cta.click()
@@ -25,12 +25,12 @@ test('bundle clearly explains availability and platform scope before purchase', 
   expect(await page.locator('body').evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
 })
 
-test('discover a complementary app pair from home and follow each product link', async ({ page }) => {
+test('find a pair of apps from home and follow each product link', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('link', { name: /Explore app combinations/ }).click()
-  await expect(page).toHaveURL(/\/apps\/#workflows$/)
-  const section = page.getByRole('region', { name: 'Choose tools that work well together.' })
-  await expect(section.getByText(/Each step is manual/)).toBeVisible()
+  await page.getByRole('link', { name: 'compare all seven' }).click()
+  await expect(page).toHaveURL('/apps/')
+  const section = page.getByRole('region', { name: 'Two apps, one job' })
+  await expect(section.getByText(/You move the files between the apps yourself/)).toBeVisible()
   const pair = section.getByRole('article').filter({ hasText: 'Prepare images for reuse.' })
   const media = pair.getByRole('link', { name: /File & Media Toolbox/ })
   const assets = pair.getByRole('link', { name: /Digital Asset Manager/ })
@@ -45,17 +45,9 @@ test('discover a complementary app pair from home and follow each product link',
   await expect(page).toHaveURL('/apps/digital-asset-manager/')
 })
 
-test('direct catalog visitors can jump to each workflow and follow its first-step guide', async ({ page }) => {
+test('catalog visitors can follow the first-step guide of each app pair', async ({ page }) => {
   await page.goto('/apps/')
-  const jump = page.getByRole('link', { name: 'Jump to app combinations' })
-  await expect(jump).toBeInViewport({ ratio: 1 })
-  for (let i = 0; i < 15 && !(await jump.evaluate(el => el === document.activeElement)); i++) {
-    await page.keyboard.press('Tab')
-  }
-  await expect(jump).toBeFocused()
-  await page.keyboard.press('Enter')
-  await expect(page).toHaveURL(/\/apps\/#workflows$/)
-  const section = page.getByRole('region', { name: 'Choose tools that work well together.' })
+  const section = page.getByRole('region', { name: 'Two apps, one job' })
   await section.getByRole('link', { name: 'Resize a batch of images on Mac or Windows' }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('How to batch-resize images offline on Mac and Windows')
   await page.goBack()

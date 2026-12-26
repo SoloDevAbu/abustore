@@ -1,25 +1,24 @@
-import { Arrow } from './Arrow'
+import { articles } from '../content/articles'
 import { products } from '../content/catalog'
 import { workflows } from '../content/workflows'
-import { articles } from '../content/articles'
+import { Icon } from './Icon'
+import { Mark } from './Mark'
 
 export function Workflows() {
-  return <section id="workflows" className="shell section compact ruled" aria-labelledby="workflows-title">
-    <div className="section-top"><div><p className="eyebrow">WORKFLOWS</p><h2 id="workflows-title">Choose tools that work well together.</h2></div></div>
-    <p className="section-intro">Explore these pre-release app combinations for different jobs. Each step is manual; no shared integration or pair pricing is announced.</p>
-    <div className="article-grid">{workflows.map(({ title, steps, guide }) => {
+  return <section id="workflows" className="shell section" aria-labelledby="workflows-title">
+    <div className="section-top"><h2 id="workflows-title">Two apps, one job</h2><p>You move the files between the apps yourself. The apps do not connect to each other.</p></div>
+    <div className="pairs">{workflows.map(({ title, steps, guide }) => {
       const article = articles.find(item => item.slug === guide.slug)
       if (!article) throw new Error('Unknown workflow guide: ' + guide.slug)
-      return <article className="feature" key={title}>
+      return <article key={title}>
         <h3>{title}</h3>
-        <ol className="workflow-steps">{steps.map(({ slug, detail }) => {
+        <ol>{steps.map(({ slug, detail }) => {
           const app = products.find(product => product.slug === slug)
           if (!app) throw new Error('Unknown workflow app: ' + slug)
-          return <li key={slug}><a className="plain-link" href={'/apps/' + slug + '/'}>{app.name} <Arrow/></a><p>{detail}</p></li>
+          return <li key={slug}><Mark name={app.mark}/><div><a href={'/apps/' + slug + '/'}>{app.name}</a><p>{detail}</p></div></li>
         })}</ol>
-        <p className="workflow-guide"><strong>Try the first step:</strong> <a href={'/articles/' + article.slug + '/'}>{guide.label} <Arrow/></a></p>
+        <a className="text-link" href={'/articles/' + article.slug + '/'}>{guide.label} <Icon name="arrow"/></a>
       </article>
     })}</div>
-    <div className="actions"><a className="plain-link" href="/bundle/">Explore the planned five-app bundle <Arrow/></a></div>
   </section>
 }

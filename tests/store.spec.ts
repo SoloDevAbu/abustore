@@ -12,26 +12,26 @@ const appHeroes = [
 
 test('browse the store, the bundle, and the guides with JavaScript off', async ({ page }) => {
   await page.goto('/')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Desktop apps that work offline.')
-  for (const href of ['/apps/', '/bundle/', '/articles/']) {
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Desktop apps for files you’d rather not upload.')
+  for (const href of ['/apps/', '/pricing/', '/articles/', '/support/']) {
     await expect(page.getByRole('navigation', { name: 'Main navigation' }).locator('a[href="' + href + '"]')).toBeVisible()
   }
-  await page.getByRole('link', { name: /Explore all apps/ }).click()
+  await page.getByRole('link', { name: 'See the apps' }).click()
   await expect(page).toHaveURL(/#apps$/)
   await page.locator('#apps').getByRole('link', { name: /Developer Toolbox/ }).click()
   await expect(page).toHaveURL(/\/apps\/offline-developer-toolbox\/$/)
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Format and compare JSON offline.')
   await page.getByRole('link', { name: /Availability/ }).click()
   await expect(page).toHaveURL(/#availability$/)
-  await expect(page.getByText('Purchases are not open yet.', { exact: false })).toBeVisible()
-  await expect(page.getByRole('button', { name: /buy|purchase|checkout/i })).toHaveCount(0)
-  await page.getByRole('link', { name: /Explore the five-app bundle/ }).click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Five desktop apps, one bundle.')
-  await page.getByRole('link', { name: 'Articles & guides', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Offline Developer Toolbox is not on sale yet' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /^(buy|download for|try on)/i })).toHaveCount(0)
+  await page.getByRole('link', { name: /Part of the five-app bundle/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Five desktop apps, one bundle')
+  await page.getByRole('link', { name: 'Guides', exact: true }).first().click()
   await page.getByRole('link', { name: /Asset libraries vs. desktop search/ }).click()
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Asset libraries vs. desktop search: which do you need?')
   await page.getByRole('main').getByRole('link', { name: /Offline Personal Search/ }).click()
-  await expect(page.getByRole('heading', { name: 'What the development build does.' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'What the development build does' })).toBeVisible()
 })
 
 test('all product landing pages put the name, purpose and action above the fold', async ({ page }) => {
@@ -41,7 +41,7 @@ test('all product landing pages put the name, purpose and action above the fold'
     const hero = page.getByRole('region', { name: heading })
     await expect(hero.getByText(name, { exact: true })).toBeInViewport()
     await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport()
-    await expect(hero.getByRole('link', { name: /Explore features/ })).toBeInViewport()
+    await expect(hero.getByRole('link', { name: 'See what it does' })).toBeInViewport()
     expect(await page.locator('body').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
   }
 })
@@ -77,12 +77,44 @@ test('resize guide is discoverable from the media toolbox and links back', async
   await expect(page).toHaveURL('/apps/file-media-toolbox/')
 })
 
-test('keyboard focus on the dark bundle CTA uses the lighter outline', async ({ page }) => {
+test('the hero desktop switches apps with the mouse and the arrow keys, without JavaScript', async ({ page }) => {
   await page.goto('/')
-  const link = page.getByRole('link', { name: 'Explore the bundle', exact: true })
-  for (let i = 0; i < 40 && !(await link.evaluate((el) => el === document.activeElement)); i++) {
-    await page.keyboard.press('Tab')
+  const caption = page.locator('.desk-caption:visible')
+  const picker = page.getByRole('group', { name: 'Choose an app to preview' })
+  await expect(caption).toHaveCount(1)
+  await expect(caption).toContainText('Offline Developer Toolbox')
+  await picker.locator('label').nth(3).click()
+  await expect(caption).toContainText('File & Media Toolbox')
+  await expect(page.locator('.desk-media')).toBeVisible()
+  await expect(page.locator('.desk-code')).toBeHidden()
+  await page.keyboard.press('ArrowRight')
+  await expect(caption).toContainText('Offline Personal Search')
+  await caption.getByRole('link', { name: /About Offline Personal Search/ }).click()
+  await expect(page).toHaveURL('/apps/offline-personal-search/')
+})
+
+test('prices, downloads and support say plainly that nothing is on sale yet', async ({ page }) => {
+  await page.goto('/pricing/')
+  await expect(page.getByRole('table').getByText('Not set yet')).toHaveCount(7)
+  await page.goto('/download/')
+  await expect(page.getByText('There is nothing to download yet.', { exact: false })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Windows' })).toBeVisible()
+  await page.goto('/support/')
+  await expect(page.getByText('There is no support address yet', { exact: false })).toBeVisible()
+  for (const path of ['/', '/pricing/', '/download/', '/support/', '/bundle/', '/apps/']) {
+    await page.goto(path)
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
   }
-  await expect(link).toBeFocused()
-  await expect(link).toHaveCSS('outline-color', 'rgb(243, 125, 87)')
+})
+
+test.describe('with JavaScript', () => {
+  test.use({ javaScriptEnabled: true, userAgent: 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/140.0.0.0 Safari/537.36' })
+  test('the Downloads page brings the visitor’s computer to the top', async ({ page }) => {
+    await page.addInitScript(() => Object.defineProperty(navigator, 'platform', { get: () => 'Win32' }))
+    await page.addInitScript(() => Object.defineProperty(navigator, 'userAgentData', { get: () => undefined }))
+    await page.goto('/download/')
+    await expect(page.locator('[data-platform]').first()).toHaveAttribute('data-platform', 'windows')
+    await expect(page.locator('.your-computer:visible')).toHaveCount(1)
+    await expect(page.locator('[data-platform="windows"] .your-computer')).toBeVisible()
+  })
 })
