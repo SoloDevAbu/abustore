@@ -98,6 +98,7 @@ export function ProductPage({ app }: { app: Product }) {
       <h1 id="app-title">{app.heading}</h1>
       <div>
         <p className="lead">{app.heroLead}</p>
+        <p className="hero-platforms">Platforms: {app.platforms.join(' · ')}</p>
         <div className="actions">
           <OfferActions sku={app.slug} name={app.name}/>
           {offer.state === 'soon' && <a className="button" href="#features">See what it does</a>}

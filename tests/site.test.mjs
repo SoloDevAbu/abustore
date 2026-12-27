@@ -15,6 +15,16 @@ test('pre-rendered catalog includes the new apps and preserves the bundle', () =
     assert.ok(html('/apps/').includes('href="' + app.path + '"'))
   }
 })
+test('each product hero repeats the exact availability platform labels', () => {
+  for (const { path } of routes.filter(r => /^\/apps\/[^/]+\/$/.test(r.path))) {
+    const page = html(path)
+    const hero = page.match(/<section class="shell product-hero"[^>]*>(.*?)<\/section>/s)?.[1]
+    const platformLabels = hero?.match(/<p class="hero-platforms">Platforms: (.*?)<\/p>/)?.[1]
+    const availabilityLabels = page.match(/<dt>Runs on<\/dt><dd>(.*?)<\/dd>/)?.[1]
+    assert.ok(platformLabels && availabilityLabels, path)
+    assert.equal(platformLabels.replaceAll(' · ', ', '), availabilityLabels, path)
+  }
+})
 test('new app pages are truthful and JSON guide links back to its product', () => {
   for (const [slug, status] of [['workspace-manager', 'automatic capture and restore are planned'], ['visual-knowledge-manager', 'not a usable canvas yet']]) {
     const app = html('/apps/' + slug + '/')
