@@ -1,13 +1,15 @@
 import { expect, test } from '@playwright/test'
 
+const desktopPlatforms = 'Apple silicon Mac · Windows x64'
+const targetPlatforms = 'Apple silicon Mac (target) · Windows x64 (target)'
 const appHeroes = [
-  ['offline-developer-toolbox', 'Offline Developer Toolbox', 'Format and compare JSON offline.'],
-  ['dynamic-notch', 'Dynamic Notch', 'Keep files, notes, and timers within reach.'],
-  ['digital-asset-manager', 'Digital Asset Manager', 'Organize and find creative assets locally.'],
-  ['file-media-toolbox', 'File & Media Toolbox', 'Convert images, video, and PDFs offline.'],
-  ['offline-personal-search', 'Offline Personal Search', 'Search your files without a cloud index.'],
-  ['workspace-manager', 'Workspace Manager', 'Organize the desktop setups you use every day.'],
-  ['visual-knowledge-manager', 'Visual Knowledge Manager', 'A local canvas for notes and research.'],
+  ['offline-developer-toolbox', 'Offline Developer Toolbox', 'Format and compare JSON offline.', desktopPlatforms],
+  ['dynamic-notch', 'Dynamic Notch', 'Keep files, notes, and timers within reach.', desktopPlatforms],
+  ['digital-asset-manager', 'Digital Asset Manager', 'Organize and find creative assets locally.', desktopPlatforms + ' · Linux x64 (development builds)'],
+  ['file-media-toolbox', 'File & Media Toolbox', 'Convert images, video, and PDFs offline.', desktopPlatforms],
+  ['offline-personal-search', 'Offline Personal Search', 'Search your files without a cloud index.', targetPlatforms],
+  ['workspace-manager', 'Workspace Manager', 'Organize the desktop setups you use every day.', targetPlatforms],
+  ['visual-knowledge-manager', 'Visual Knowledge Manager', 'A local canvas for notes and research.', targetPlatforms],
 ] as const
 
 test('browse the store, the bundle, and the guides with JavaScript off', async ({ page }) => {
@@ -34,15 +36,31 @@ test('browse the store, the bundle, and the guides with JavaScript off', async (
   await expect(page.getByRole('heading', { name: 'What the development build does' })).toBeVisible()
 })
 
-test('all product landing pages put the name, purpose and action above the fold', async ({ page }) => {
-  for (const [slug, name, heading] of appHeroes) {
+test('all product landing pages put the name, purpose, platform and action above the fold', async ({ page }) => {
+  for (const [slug, name, heading, platforms] of appHeroes) {
     const r = await page.goto('/apps/' + slug + '/')
     expect(r?.status()).toBe(200)
     const hero = page.getByRole('region', { name: heading })
     await expect(hero.getByText(name, { exact: true })).toBeInViewport()
     await expect(hero.getByRole('heading', { level: 1 })).toBeInViewport()
+    const compatibility = hero.getByText('Platforms: ' + platforms, { exact: true })
+    await expect(compatibility).toBeInViewport({ ratio: 1 })
+    await expect(compatibility).toBeVisible()
     await expect(hero.getByRole('link', { name: 'See what it does' })).toBeInViewport()
     expect(await page.locator('body').evaluate((el) => el.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
+  }
+})
+
+test('every product platform line wraps and remains above the fold at 320px', async ({ page }) => {
+  await page.setViewportSize({ width: 320, height: 800 })
+  for (const [slug,,, platforms] of appHeroes) {
+    await page.goto('/apps/' + slug + '/')
+    const hero = page.locator('.product-hero')
+    const compatibility = hero.getByText('Platforms: ' + platforms, { exact: true })
+    await expect(compatibility).toBeInViewport({ ratio: 1 })
+    await expect(hero.getByRole('link', { name: 'See what it does' })).toBeInViewport({ ratio: 1 })
+    expect(await compatibility.evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(await compatibility.evaluate(el => el.clientWidth))
+    expect(await page.locator('body').evaluate(el => el.scrollWidth)).toBeLessThanOrEqual(320)
   }
 })
 
